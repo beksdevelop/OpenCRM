@@ -29,7 +29,8 @@ export const LinkDisplay = ({ value }: LinkDisplayProps) => {
   if (
     type === LinkType.LinkedIn ||
     type === LinkType.Twitter ||
-    type === LinkType.Facebook
+    type === LinkType.Facebook ||
+    type === LinkType.Instagram
   ) {
     return <SocialLink href={absoluteUrl} type={type} label={displayedValue} />;
   }

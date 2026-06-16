@@ -27,7 +27,8 @@ export const URLDisplay = ({ value }: URLDisplayProps) => {
   if (
     type === LinkType.LinkedIn ||
     type === LinkType.Twitter ||
-    type === LinkType.Facebook
+    type === LinkType.Facebook ||
+    type === LinkType.Instagram
   ) {
     return (
       <EllipsisDisplay>

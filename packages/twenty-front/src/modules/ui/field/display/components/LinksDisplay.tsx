@@ -49,7 +49,8 @@ export const LinksDisplay = ({ value, onLinkClick }: LinksDisplayProps) => {
       {links.map(({ url, label, type }, index) =>
         type === LinkType.LinkedIn ||
         type === LinkType.Twitter ||
-        type === LinkType.Facebook ? (
+        type === LinkType.Facebook ||
+        type === LinkType.Instagram ? (
           <SocialLink
             key={index}
             href={url}

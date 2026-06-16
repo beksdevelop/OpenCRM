@@ -128,6 +128,10 @@ export const SocialMediaLinks: Story = {
       primaryLinkLabel: 'Twenty on LinkedIn',
       secondaryLinks: [
         { url: 'https://twitter.com/twentycrm', label: 'Twenty on Twitter' },
+        {
+          url: 'https://www.instagram.com/twenty_hq',
+          label: 'Twenty on Instagram',
+        },
       ],
     },
   },
@@ -136,7 +140,7 @@ export const SocialMediaLinks: Story = {
 
     await waitFor(() => {
       const links = canvas.queryAllByRole('link');
-      expect(links).toHaveLength(2);
+      expect(links).toHaveLength(3);
     });
 
     const linkedinLink = await canvas.findByText('twenty');
@@ -151,6 +155,13 @@ export const SocialMediaLinks: Story = {
     expect(twitterLink).toHaveAttribute(
       'href',
       'https://twitter.com/twentycrm',
+    );
+
+    const instagramLink = await canvas.findByText('@twenty_hq');
+    expect(instagramLink).toBeVisible();
+    expect(instagramLink).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/twenty_hq',
     );
   },
 };
