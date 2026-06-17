@@ -65,7 +65,7 @@ export const getDisplayValueByUrlType = ({
   
   if (type === 'tiktok') {
     const matches = href.match(
-      /(?:https?:\/\/)?(?:www.)?tiktok.com\/([-a-zA-Z0-9@:%_+.~#?&//=]*)/,
+      /(?:https?:\/\/)?(?:www.)?tiktok.com\/@?([-a-zA-Z0-9:%_+.~#?&//=]*)/,
     );
     if (isDefined(matches?.[1])) {
       return `@${matches?.[1]}`;
