@@ -12,32 +12,41 @@ export const getDisplayValueByUrlType = ({
 }: getUrlDisplayValueByUrlTypeProps) => {
   if (type === 'linkedin') {
     const matches = href.match(
-      /(?:https?:\/\/)?(?:www\.)?linkedin\.com\/(?:in|company|school)\/([^/?#]+)/,
+      /(?:https?:\/\/)?(?:www.)?linkedin.com\/(?:in|company|school)\/(.*)/,
     );
     if (isDefined(matches?.[1])) {
-      return decodeURIComponent(matches[1]);
+      return decodeURIComponent(matches?.[1]);
     } else {
       return 'LinkedIn';
     }
   }
 
-  if (type === 'twitter' || type === 'x') {
+  if (type === 'twitter') {
     const matches = href.match(
-      /(?:https?:\/\/)?(?:www\.)?(?:twitter\.com|x\.com)\/@?([^/?#]+)/,
+      /(?:https?:\/\/)?(?:www.)?twitter.com\/([-a-zA-Z0-9@:%_+.~#?&//=]*)/,
     );
     if (isDefined(matches?.[1])) {
-      return `@${decodeURIComponent(matches[1])}`;
+      return `@${matches?.[1]}`;
     } else {
-      return type === 'x' ? '@x' : '@twitter';
+      return '@twitter';
+    }
+  }
+
+  if (type === 'x') {
+    const matches = href.match(
+      /(?:https?:\/\/)?(?:www.)?x.com\/([-a-zA-Z0-9@:%_+.~#?&//=]*)/,
+    );
+    if (isDefined(matches?.[1])) {
+      return `@${matches?.[1]}`;
+    } else {
+      return '@x';
     }
   }
 
   if (type === 'facebook') {
-    const matches = href.match(
-      /(?:https?:\/\/)?(?:www\.)?facebook\.com\/([^/?#]+)/,
-    );
+    const matches = href.match(/(?:https?:\/\/)?(?:www.)?facebook.com\/(.+)/);
     if (isDefined(matches?.[1])) {
-      return decodeURIComponent(matches[1]);
+      return decodeURIComponent(matches?.[1]);
     } else {
       return 'Facebook';
     }
@@ -45,32 +54,32 @@ export const getDisplayValueByUrlType = ({
 
   if (type === 'instagram') {
     const matches = href.match(
-      /(?:https?:\/\/)?(?:www\.)?instagram\.com\/@?([^/?#]+)/,
+      /(?:https?:\/\/)?(?:www.)?instagram.com\/([-a-zA-Z0-9@:%_+.~#?&//=]*)/,
     );
     if (isDefined(matches?.[1])) {
-      return `@${decodeURIComponent(matches[1])}`;
+      return `@${matches?.[1]}`;
     } else {
       return '@instagram';
     }
   }
-
+  
   if (type === 'tiktok') {
     const matches = href.match(
-      /(?:https?:\/\/)?(?:www\.)?tiktok\.com\/@?([^/?#]+)/,
+      /(?:https?:\/\/)?(?:www.)?tiktok.com\/([-a-zA-Z0-9@:%_+.~#?&//=]*)/,
     );
     if (isDefined(matches?.[1])) {
-      return `@${decodeURIComponent(matches[1])}`;
+      return `@${matches?.[1]}`;
     } else {
       return '@tiktok';
     }
   }
-
+  
   if (type === 'bluesky') {
     const matches = href.match(
-      /(?:https?:\/\/)?(?:www\.)?bsky\.app\/profile\/([^/?#]+)/,
+      /(?:https?:\/\/)?(?:www.)?bsky.app\/profile\/([-a-zA-Z0-9@:%_+.~#?&//=]*)/,
     );
     if (isDefined(matches?.[1])) {
-      return decodeURIComponent(matches[1]);
+      return matches?.[1];
     } else {
       return 'Bluesky';
     }
