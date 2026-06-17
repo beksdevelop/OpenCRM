@@ -7,7 +7,11 @@ export enum LinkType {
   Url = 'url',
   LinkedIn = 'linkedin',
   Twitter = 'twitter',
+  X = 'x',
   Facebook = 'facebook',
+  Instagram = 'instagram',
+  TikTok = 'tiktok',
+  Bluesky = 'bluesky',
 }
 
 type SocialLinkProps = {
