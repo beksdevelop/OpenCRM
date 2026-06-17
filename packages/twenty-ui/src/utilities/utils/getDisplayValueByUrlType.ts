@@ -12,32 +12,67 @@ export const getDisplayValueByUrlType = ({
 }: getUrlDisplayValueByUrlTypeProps) => {
   if (type === 'linkedin') {
     const matches = href.match(
-      /(?:https?:\/\/)?(?:www.)?linkedin.com\/(?:in|company|school)\/(.*)/,
+      /(?:https?:\/\/)?(?:www\.)?linkedin\.com\/(?:in|company|school)\/([^/?#]+)/,
     );
     if (isDefined(matches?.[1])) {
-      return decodeURIComponent(matches?.[1]);
+      return decodeURIComponent(matches[1]);
     } else {
       return 'LinkedIn';
     }
   }
 
-  if (type === 'twitter') {
+  if (type === 'twitter' || type === 'x') {
     const matches = href.match(
-      /(?:https?:\/\/)?(?:www.)?twitter.com\/([-a-zA-Z0-9@:%_+.~#?&//=]*)/,
+      /(?:https?:\/\/)?(?:www\.)?(?:twitter\.com|x\.com)\/@?([^/?#]+)/,
     );
     if (isDefined(matches?.[1])) {
-      return `@${matches?.[1]}`;
+      return `@${decodeURIComponent(matches[1])}`;
     } else {
-      return '@twitter';
+      return type === 'x' ? '@x' : '@twitter';
     }
   }
 
   if (type === 'facebook') {
-    const matches = href.match(/(?:https?:\/\/)?(?:www.)?facebook.com\/(.+)/);
+    const matches = href.match(
+      /(?:https?:\/\/)?(?:www\.)?facebook\.com\/([^/?#]+)/,
+    );
     if (isDefined(matches?.[1])) {
-      return decodeURIComponent(matches?.[1]);
+      return decodeURIComponent(matches[1]);
     } else {
       return 'Facebook';
+    }
+  }
+
+  if (type === 'instagram') {
+    const matches = href.match(
+      /(?:https?:\/\/)?(?:www\.)?instagram\.com\/@?([^/?#]+)/,
+    );
+    if (isDefined(matches?.[1])) {
+      return `@${decodeURIComponent(matches[1])}`;
+    } else {
+      return '@instagram';
+    }
+  }
+
+  if (type === 'tiktok') {
+    const matches = href.match(
+      /(?:https?:\/\/)?(?:www\.)?tiktok\.com\/@?([^/?#]+)/,
+    );
+    if (isDefined(matches?.[1])) {
+      return `@${decodeURIComponent(matches[1])}`;
+    } else {
+      return '@tiktok';
+    }
+  }
+
+  if (type === 'bluesky') {
+    const matches = href.match(
+      /(?:https?:\/\/)?(?:www\.)?bsky\.app\/profile\/([^/?#]+)/,
+    );
+    if (isDefined(matches?.[1])) {
+      return decodeURIComponent(matches[1]);
+    } else {
+      return 'Bluesky';
     }
   }
 };
