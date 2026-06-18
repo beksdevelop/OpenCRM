@@ -62,7 +62,7 @@ export const getDisplayValueByUrlType = ({
       return '@instagram';
     }
   }
-  
+
   if (type === 'tiktok') {
     const matches = href.match(
       /(?:https?:\/\/)?(?:www.)?tiktok.com\/@?([-a-zA-Z0-9:%_+.~#?&//=]*)/,
@@ -73,7 +73,7 @@ export const getDisplayValueByUrlType = ({
       return '@tiktok';
     }
   }
-  
+
   if (type === 'bluesky') {
     const matches = href.match(
       /(?:https?:\/\/)?(?:www.)?bsky.app\/profile\/([-a-zA-Z0-9@:%_+.~#?&//=]*)/,
