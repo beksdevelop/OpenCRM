@@ -37,6 +37,7 @@ type MultiItemFieldInputProps<T> = {
   onEscape: (newItemsValue: T[]) => void;
   onEnter: (newItemsValue: T[]) => void;
   onClickOutside: (newItemsValue: T[], event: MouseEvent | TouchEvent) => void;
+  onItemDeleted?: (index: number) => void;
   onError?: (hasError: boolean, values: any[]) => void;
   placeholder: string;
   validateInput?: (input: string) => { isValid: boolean; errorMessage: string };
@@ -72,6 +73,7 @@ export const MultiItemFieldInput = <T,>({
   fieldMetadataType,
   renderInput,
   onClickOutside,
+  onItemDeleted,
   maxItemCount,
 }: MultiItemFieldInputProps<T>) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -93,13 +95,17 @@ export const MultiItemFieldInput = <T,>({
       }
 
       if (isInputDisplayed) {
-        const { isValid, updatedItems } = validateInputAndComputeUpdatedItems();
+        const { isValid, updatedItems, deletedIndex } =
+          validateInputAndComputeUpdatedItems();
 
         if (!isValid) {
           return;
         }
 
         onChange(updatedItems);
+        if (isDefined(deletedIndex)) {
+          onItemDeleted?.(deletedIndex);
+        }
         onClickOutside(updatedItems, event);
 
         return;
@@ -219,12 +225,17 @@ export const MultiItemFieldInput = <T,>({
   };
 
   const handleEnter = () => {
-    const { isValid, updatedItems } = validateInputAndComputeUpdatedItems();
+    const { isValid, updatedItems, deletedIndex } =
+      validateInputAndComputeUpdatedItems();
     if (!isValid) {
       return;
     }
 
     onChange(updatedItems);
+    if (isDefined(deletedIndex)) {
+      onItemDeleted?.(deletedIndex);
+    }
+
     if (shouldAutoEnterBecauseOnlyOneItemIsAllowed) {
       onEnter(updatedItems);
     }
@@ -246,6 +257,7 @@ export const MultiItemFieldInput = <T,>({
   const validateInputAndComputeUpdatedItems = (): {
     isValid: boolean;
     updatedItems: T[];
+    deletedIndex?: number;
   } => {
     const { sanitizedInput, isValid, errorMessage } = sanitizeAndValidateInput(
       inputValue,
@@ -275,6 +287,11 @@ export const MultiItemFieldInput = <T,>({
 
     if (isItemDeletion) {
       showInputIfNoItemsRemain(updatedItems);
+      return {
+        isValid: true,
+        updatedItems,
+        deletedIndex: editingIndex as number,
+      };
     }
 
     return { isValid: true, updatedItems };
@@ -288,6 +305,7 @@ export const MultiItemFieldInput = <T,>({
   const handleDeleteItem = (index: number) => {
     const updatedItems = toSpliced(items, index, 1);
     onChange(updatedItems);
+    onItemDeleted?.(index);
     showInputIfNoItemsRemain(updatedItems);
   };
 
