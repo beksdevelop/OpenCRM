@@ -114,7 +114,7 @@ describe('getToolDisplayMessage', () => {
       );
 
       expect(message).toContain('Learned');
-      expect(message).toContain('find_many_companies, create_one_task');
+      expect(message).toContain('Find many companies, Create one task');
     });
 
     it('should show generic message without tool names', () => {
@@ -143,12 +143,48 @@ describe('getToolDisplayMessage', () => {
     });
   });
 
-  describe('custom loading message', () => {
-    it('should use loadingMessage when provided', () => {
+  describe('custom status messages', () => {
+    it('should use loadingMessage for in-progress state', () => {
       const message = getToolDisplayMessage(
         { loadingMessage: 'Building dashboard...' },
         'some_tool',
         false,
+      );
+
+      expect(message).toBe('Building dashboard...');
+    });
+
+    it('should use completedMessage for finished state when provided', () => {
+      const message = getToolDisplayMessage(
+        {
+          loadingMessage: 'Building dashboard...',
+          completedMessage: 'Built dashboard',
+        },
+        'some_tool',
+        true,
+      );
+
+      expect(message).toBe('Built dashboard');
+    });
+
+    it('should keep loadingMessage for in-progress state even when completedMessage is provided', () => {
+      const message = getToolDisplayMessage(
+        {
+          loadingMessage: 'Building dashboard...',
+          completedMessage: 'Built dashboard',
+        },
+        'some_tool',
+        false,
+      );
+
+      expect(message).toBe('Building dashboard...');
+    });
+
+    it('should fall back to loadingMessage for finished state when completedMessage is missing', () => {
+      const message = getToolDisplayMessage(
+        { loadingMessage: 'Building dashboard...' },
+        'some_tool',
+        true,
       );
 
       expect(message).toBe('Building dashboard...');
@@ -164,7 +200,7 @@ describe('getToolDisplayMessage', () => {
       );
 
       expect(message).toContain('Ran');
-      expect(message).toContain('create complete dashboard');
+      expect(message).toContain('Create complete dashboard');
     });
 
     it('should format tool name with spaces for in-progress state', () => {
@@ -175,7 +211,7 @@ describe('getToolDisplayMessage', () => {
       );
 
       expect(message).toContain('Running');
-      expect(message).toContain('create complete dashboard');
+      expect(message).toContain('Create complete dashboard');
     });
   });
 
@@ -188,7 +224,7 @@ describe('getToolDisplayMessage', () => {
       );
 
       expect(message).toContain('Ran');
-      expect(message).toContain('find many companies');
+      expect(message).toContain('Find many companies');
     });
   });
 });
